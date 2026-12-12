@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class CooldownMod implements ClientModInitializer {
     private static final String[] KEYS = {"VASGÓLEM", "WITHERCSONTVÁZ"};
-    private static final String[] LABELS = {"Vasgólem vas", "Wither rózsa"};
+    private static final String[] LABELS = {"Vas", "Rózsa"};
     private static final long COOLDOWN_MS = 60_000;
     private static final Pattern MESSAGE = Pattern.compile("Várnod kell (\\d+) másodpercet");
 
@@ -87,9 +87,8 @@ public class CooldownMod implements ClientModInitializer {
             graphics.pose().translate((float) posX, (float) posY);
             graphics.pose().scale(scale, scale);
             for (int i = 0; i < KEYS.length; i++) {
-                if (readyAt[i] == 0) continue;
                 long left = (readyAt[i] - now + 999) / 1000;
-                String text = LABELS[i] + ": " + (left > 0 ? left + " mp" : "KÉSZ!");
+                String text = left > 0 ? LABELS[i] + ": " + left + " mp" : LABELS[i];
                 graphics.drawString(Minecraft.getInstance().font, text, 0, y, left > 0 ? 0xFFFF5555 : 0xFF55FF55);
                 y += 12;
             }
